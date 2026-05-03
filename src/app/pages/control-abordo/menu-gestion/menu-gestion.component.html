@@ -1,0 +1,114 @@
+<ion-content>
+  <div class="modal-overlay" *ngIf="mostrarModalExito">
+    <div class="modal-box">
+      <div class="icon-circle">✓</div>
+      <div class="modal-title">¡Guardado!</div>
+      <div class="modal-text">Los datos se han registrado correctamente.<br>Hora: {{ fechaGuardadoModal }}</div>
+      <button class="modal-btn" (click)="cerrarModal()">OK</button>
+    </div>
+  </div>
+
+  <div class="rf-wrapper" *ngIf="contenedor">
+    
+    <div class="rf-header">
+      
+      <div class="rf-grid-row">
+        <div class="rf-col-full">
+          <span class="rf-lbl">CONT.</span>
+          <span class="rf-val-big">{{ formatId(contenedor.contenedor) }}</span>
+        </div>
+      </div>
+
+      <div class="rf-grid-row mt-1">
+        <div class="rf-col-full">
+          <span class="rf-lbl">TIPO REF.</span>
+          <span class="rf-val-mid">{{ tipoDisplay }}</span>
+        </div>
+      </div>
+
+      <div class="rf-grid-row mt-1">
+        <div class="rf-col-full">
+          <span class="rf-lbl">NAVE:</span>
+          <span class="rf-val-txt">{{ contenedor.cod_nave }} {{ contenedor.nom_nave }}</span>
+        </div>
+      </div>
+
+      <div class="rf-grid-row">
+        <div class="rf-col-full">
+          <span class="rf-lbl">PRODUCTO:</span>
+          <span class="rf-val-txt">{{ contenedor.producto || 'N/A' }}</span>
+        </div>
+      </div>
+
+    </div>
+    <div class="rf-sp-bar">
+      <div class="rf-sp-item"><span>SET POINT</span><strong>{{ cleanVal(contenedor.s_p) }}</strong></div>
+      <div class="rf-sp-item"><span>VENT. REQ</span><strong>{{ cleanVal(contenedor.vent) }}</strong></div>
+      <div class="rf-sp-item"><span>O2 REQ</span><strong>{{ cleanVal(contenedor.o2) }}</strong></div>
+      <div class="rf-sp-item"><span>CO2 REQ</span><strong>{{ cleanVal(contenedor.co2) }}</strong></div>
+    </div>
+
+    <div class="rf-table-container">
+      <div class="rf-table-header">
+        <div></div> <div style="text-align:center;">ANTERIOR</div>
+        <div style="text-align:center;">NUEVO</div>
+      </div>
+
+      <div class="rf-table-row" *ngFor="let campo of camposVisibles">
+        <div class="rf-cell-label">{{ campo.label }}</div>
+        
+        <div class="rf-cell-old">{{ contenedor[campo.keyAnt] || '-' }}</div>
+        
+        <div class="rf-cell-input">
+          <input 
+            type="text" 
+            inputmode="decimal" 
+            autocomplete="off"
+            [(ngModel)]="form[campo.keyAct]">
+        </div>
+      </div>
+    </div>
+
+    <div class="rf-footer">
+      
+      <div class="rf-footer-row">
+        <span class="rf-footer-label">Hora Conex.</span>
+        <input type="text" class="rf-footer-input readonly" [value]="form.hora_conexion || 'Pendiente...'" readonly>
+      </div>
+
+      <div class="rf-footer-row" style="align-items: flex-start;">
+        <span class="rf-footer-label" style="margin-top: 2px;">Alertas</span>
+        <div class="rf-checkbox-group">
+          <div class="rf-checkbox-item">
+            <input type="checkbox" id="chk-fugas" [(ngModel)]="form.alerta_fugas">
+            <label for="chk-fugas">Fugas</label>
+          </div>
+          <div class="rf-checkbox-item">
+            <input type="checkbox" id="chk-sens" [(ngModel)]="form.alerta_sensores">
+            <label for="chk-sens">Sensores</label>
+          </div>
+          <div class="rf-checkbox-item">
+            <input type="checkbox" id="chk-circ" [(ngModel)]="form.alerta_circuitos">
+            <label for="chk-circ">Circuitos</label>
+          </div>
+          <div class="rf-checkbox-item">
+            <input type="checkbox" id="chk-elec" [(ngModel)]="form.alerta_electricos">
+            <label for="chk-elec">Eléctricos</label>
+          </div>
+        </div>
+      </div>
+
+      <div class="rf-footer-row">
+        <span class="rf-footer-label">Observ.</span>
+        <input type="text" class="rf-footer-input" [(ngModel)]="form.observacion" placeholder="...">
+      </div>
+
+      <div class="rf-btn-row">
+        <button class="rf-btn-compact bg-red" (click)="cancelar()">CANCELAR</button>
+        <button class="rf-btn-compact bg-blue" (click)="guardar()">GUARDAR</button>
+      </div>
+
+    </div>
+
+  </div>
+</ion-content>

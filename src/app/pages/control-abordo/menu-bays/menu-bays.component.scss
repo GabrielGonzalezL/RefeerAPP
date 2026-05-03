@@ -1,0 +1,89 @@
+ion-content { --background: #f2f2f2; }
+.app-container {
+  width: 100%;
+  max-width: 480px;
+  margin: 0 auto;
+  padding-top: calc(15px + env(safe-area-inset-top)); 
+  padding-bottom: calc(15px + env(safe-area-inset-bottom));
+  padding-left: 15px;
+  padding-right: 15px;
+  min-height: 100%;
+  display: flex;
+  flex-direction: column;
+}
+.top-section { flex-shrink: 0; margin-bottom: 0; }
+.header-card {
+  background: white; padding: 15px; margin-bottom: 15px;
+  box-shadow: 0 2px 4px rgba(0,0,0,0.1); border-radius: 4px;
+  h1 { font-size: 20px; color: #333; font-weight: bold; margin: 0; }
+}
+$grid-cols: 1.5fr 1fr 1fr 2fr;
+.bay-header-static {
+  display: grid;
+  grid-template-columns: $grid-cols;
+  background-color: #e9ecef;
+  padding: 0;
+  font-weight: bold; font-size: 13px; text-align: center;
+  border-bottom: 2px solid #ccc;
+  border-radius: 4px 4px 0 0;
+  color: #333;
+}
+.bay-header-cell {
+  padding: 10px 5px;
+  border-right: 1px solid #ccc;
+  &:last-child { border-right: none; }
+}
+.scrollable-list {
+  flex-grow: 1; overflow-y: auto; background: white;
+  border-bottom: 1px solid #ccc; padding-bottom: 10px;
+}
+.bay-grid-row {
+  display: grid;
+  grid-template-columns: $grid-cols;
+  border-bottom: 1px solid #dee2e6;
+  align-items: stretch;
+  background-color: white;
+  transition: background-color 0.1s;
+  &:nth-child(even) { background-color: #fcfcfc; }
+}
+.bay-cell {
+  padding: 12px 5px;
+  font-size: 14px; color: #333;
+  text-align: center;
+  border-right: 1px solid #ccc;
+  display: flex; align-items: center; justify-content: center;
+  
+  &.font-bold { font-weight: bold; }
+  &.no-border { border-right: none; }
+  &.padding-cell { padding: 8px 10px; }
+}
+.btn-small-outline {
+  background-color: transparent;
+  border: 2px solid #6c757d;
+  color: #333;
+  padding: 0;
+  height: 36px;
+  width: 100%;
+  font-size: 13px;
+  border-radius: 4px;
+  cursor: pointer;
+  font-weight: bold;
+  text-transform: none;
+  &:active { background-color: #e2e6ea; transform: scale(0.98); }
+}
+.no-data { padding: 30px; text-align: center; color: #777; }
+.bottom-section {
+  flex-shrink: 0; margin-top: auto; padding-top: 15px;
+}
+.stacked-buttons {
+  display: flex; flex-direction: column; gap: 10px;
+}
+.btn {
+  width: 100%; padding: 12px; font-size: 14px; font-weight: bold;
+  text-transform: uppercase; border: none; border-radius: 4px;
+  cursor: pointer; box-shadow: 0 2px 4px rgba(0,0,0,0.2); color: white;
+  transition: transform 0.1s;
+  &:active { transform: scale(0.98); }
+}
+.btn-green { background-color: #28a745; }
+.btn-gray { background-color: #6c757d; }

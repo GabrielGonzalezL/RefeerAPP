@@ -1,0 +1,47 @@
+<ion-content>
+  <div class="app-container">
+    
+    <div class="header">
+      <h1>Autenticación Operador</h1>
+    </div>
+
+    <div class="card">
+      
+      <div class="input-group">
+        <label for="rutOperador">RUT Operador</label>
+        <input 
+          id="rutOperador"
+          type="text" 
+          [(ngModel)]="rutOperador" 
+          placeholder="Ej: 1-9" 
+          class="native-input"
+          autocomplete="off">
+      </div>
+
+      <div class="input-group" style="margin-top: 15px;">
+        <label for="passwordOperador">Contraseña</label>
+        <input 
+          id="passwordOperador"
+          type="password" 
+          [(ngModel)]="passwordOperador" 
+          placeholder="*****" 
+          class="native-input"
+          (keyup.enter)="validarIngreso()">
+      </div>
+
+      <div class="error-msg" *ngIf="mostrarError">
+        {{ mensajeError }}
+      </div>
+
+      <div class="button-group">
+        <button type="button" class="btn btn-blue" (click)="validarIngreso()">
+          INGRESAR
+        </button>
+        <button type="button" class="btn btn-red" (click)="salirApp()">
+          SALIR DE LA APLICACIÓN
+        </button>
+      </div>
+    </div>
+
+  </div>
+</ion-content>

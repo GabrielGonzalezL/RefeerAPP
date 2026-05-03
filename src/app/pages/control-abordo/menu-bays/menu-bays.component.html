@@ -1,0 +1,45 @@
+<ion-content [scrollY]="false">
+  <div class="app-container">
+
+    <div class="top-section">
+      <div class="header-card">
+        <h1>{{ tituloPantalla }}</h1>
+      </div>
+
+      <div class="bay-header-static">
+        <div class="bay-header-cell">Nave</div>
+        <div class="bay-header-cell">Tipo Bay</div>
+        <div class="bay-header-cell">Reef</div>
+        <div class="bay-header-cell"></div> </div>
+    </div>
+
+    <div class="scrollable-list">
+      
+      <div *ngIf="listaBays.length === 0" class="no-data">
+        <span *ngIf="filtroActual">No hay carga "{{filtroActual}}" en esta nave.</span>
+        <span *ngIf="!filtroActual">Sin datos en esta sección.</span>
+      </div>
+
+      <div class="bay-grid-row" *ngFor="let item of listaBays">
+        <div class="bay-cell">{{ item.nave }}</div>
+        <div class="bay-cell">{{ item.bay }}</div>
+        <div class="bay-cell font-bold">{{ item.count }}</div>
+        
+        <div class="bay-cell no-border padding-cell">
+          <button class="btn-small-outline" (click)="mostrarListaContenedores(item.bay)">
+            Ver contenedores
+          </button>
+        </div>
+      </div>
+
+    </div>
+
+    <div class="bottom-section">
+      <div class="stacked-buttons">
+        <button class="btn btn-green" (click)="realizarConexionMasiva()">CONEXIÓN MASIVA</button>
+        <button class="btn btn-gray" (click)="volver()">VOLVER</button>
+      </div>
+    </div>
+
+  </div>
+</ion-content>

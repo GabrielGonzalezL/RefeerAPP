@@ -1,0 +1,49 @@
+<ion-content>
+  <div class="app-container">
+    
+    <div class="header">
+      <h1>Cargar Torpedo</h1>
+    </div>
+
+    <div class="upload-card">
+      <div class="upload-header">Seleccionar Archivo CSV</div>
+      
+      <div class="upload-body">
+        <label for="csvInput" class="file-drop-zone" [class.disabled]="cargando">
+          
+          <div *ngIf="!cargando; else loadingTemplate">
+            <h3>Haga clic para seleccionar archivo</h3>
+            <span id="file-name" *ngIf="nombreArchivo">{{ nombreArchivo }}</span>
+            <div style="margin-top: 10px;">
+              <small style="color: #999;">Formatos soportados: CSV</small>
+            </div>
+          </div>
+
+          <ng-template #loadingTemplate>
+            <div class="spinner">C</div>
+            <h3>Procesando Torpedo...</h3>
+            <small>Esto puede tomar unos segundos</small>
+          </ng-template>
+
+        </label>
+      </div>
+
+      <div *ngIf="mensaje" class="status-msg" [ngClass]="tipoMensaje">
+        {{ mensaje }}
+      </div>
+    </div>
+
+    <input 
+      type="file" 
+      id="csvInput" 
+      accept=".csv, text/csv, application/vnd.ms-excel, application/csv, text/x-csv, text/plain"
+      (change)="onFileSelected($event)" 
+      hidden 
+      [disabled]="cargando">
+
+    <button type="button" class="btn btn-gray" (click)="irAlMenu()" [disabled]="cargando">
+      VOLVER AL MENÚ
+    </button>
+
+  </div>
+</ion-content>

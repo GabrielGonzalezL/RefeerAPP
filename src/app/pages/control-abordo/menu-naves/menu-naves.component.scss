@@ -1,0 +1,162 @@
+/* --- ESTRUCTURA GENERAL --- */
+ion-content { --background: #f2f2f2; }
+
+.app-container {
+  display: flex; 
+  flex-direction: column;
+  height: 100%; 
+  width: 100%; 
+  max-width: 480px; 
+  margin: 0 auto;
+  background-color: transparent; 
+  padding-top: calc(8px + env(safe-area-inset-top));
+  padding-left: 8px;
+  padding-right: 8px;
+  padding-bottom: 0; 
+}
+
+.no-data { text-align: center; color: #777; margin-top: 20px; font-size: 14px; }
+
+/* --- HEADER --- */
+.top-section { margin-bottom: 5px; flex-shrink: 0; }
+
+.header-card {
+  background: white; padding: 10px; margin-bottom: 8px;
+  box-shadow: 0 1px 3px rgba(0,0,0,0.1); border-radius: 4px;
+  h1 { font-size: 18px; color: #333; font-weight: bold; margin: 0; }
+}
+.search-container {
+  background: white; 
+  padding: 5px 15px; /* Más aire a los lados */
+  border-radius: 8px; 
+  margin-bottom: 6px;
+  /* box-shadow: ... (déjalo como está o quítalo si quieres full plano) */
+}
+.search-input { 
+  width: 100%; 
+  padding: 8px 0px;
+  font-size: 15px; 
+  background-color: transparent;
+  border: none;
+  border-bottom: 2px solid #000000; 
+  border-radius: 0;
+  outline: none; 
+  color: #333; 
+  font-weight: 500;
+  &::placeholder { color: #999; }
+  &:focus { 
+    border-bottom-color: #007bff; 
+    background-color: transparent; 
+  } 
+}
+$grid-cols: 3.5fr repeat(5, 1fr);
+.ship-header-static {
+  display: grid;
+  grid-template-columns: $grid-cols;
+  background-color: #e9ecef;
+  padding: 0; 
+  font-weight: bold; font-size: 12px; text-align: center;
+  border-radius: 4px;
+  color: #333;
+  margin-bottom: 6px;
+  box-shadow: 0 1px 2px rgba(0,0,0,0.05);
+  flex-shrink: 0;
+  border: 1px solid #dee2e6; 
+}
+
+.ship-header-cell {
+  padding: 8px 2px;
+  display: flex; align-items: center; justify-content: center;
+  border-right: 1px solid #ccc; 
+  &:last-child { border-right: none; }
+  &.left-align { justify-content: flex-start; padding-left: 10px; }
+}
+
+/* SCROLL AREA */
+.content-scroll {
+  flex-grow: 1; overflow-y: auto; 
+  padding-bottom: 5px; 
+  background: transparent; border: none; 
+}
+
+/* TARJETA DE NAVE */
+.ship-card {
+  display: grid;
+  grid-template-columns: $grid-cols;
+  background-color: white;
+  margin-bottom: 6px; 
+  padding: 0; 
+  border-radius: 6px;
+  box-shadow: 0 1px 3px rgba(0,0,0,0.08);
+  border: 1px solid #ccc; 
+  align-items: stretch; 
+}
+
+.ship-info-col {
+  padding: 8px 5px 8px 10px; 
+  display: flex; flex-direction: column; justify-content: center;
+  cursor: pointer;
+  border-right: 1px solid #e0e0e0; 
+
+  .nave-code { font-weight: 800; color: #007bff; font-size: 14px; margin-bottom: 1px; }
+  .nave-name { font-size: 11px; color: #333; margin-bottom: 3px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  
+  .total-text {
+    font-size: 10px; color: #555; background: #f2f2f2; 
+    padding: 1px 6px; border-radius: 3px; width: fit-content;
+    border: 1px solid #ddd;
+    strong { color: #000; font-size: 11px; }
+  }
+}
+
+.ship-count-col {
+  display: flex; align-items: center; justify-content: center;
+  padding: 6px 0;
+  border-right: 1px solid #e0e0e0; 
+  &:last-child { border-right: none; }
+}
+
+.num-box {
+  background-color: #fff;
+  border: 1px solid #ced4da;
+  border-radius: 5px;
+  font-size: 13px; font-weight: 600; color: #333;
+  min-width: 32px; height: 32px;
+  display: flex; align-items: center; justify-content: center;
+  cursor: pointer;
+  box-shadow: 0 1px 2px rgba(0,0,0,0.05);
+
+  &:active {
+    background-color: #007bff; color: white; border-color: #007bff;
+    transform: scale(0.95);
+  }
+}
+
+/* --- FOOTER --- */
+.bottom-section { 
+  flex-shrink: 0; 
+  margin-top: auto; 
+  background-color: #f2f2f2;
+  padding-bottom: calc(10px + env(safe-area-inset-bottom));
+  padding-top: 8px;
+}
+
+.pagination-bar {
+  display: flex; justify-content: space-between; align-items: center;
+  background: white; padding: 6px; border-radius: 6px;
+  margin-bottom: 6px; box-shadow: 0 1px 2px rgba(0,0,0,0.1);
+}
+.page-btn {
+  background-color: #007bff; color: white; border: none; 
+  padding: 5px 12px; border-radius: 4px; font-weight: bold; cursor: pointer;
+  font-size: 14px;
+  &:disabled { background-color: #ccc; }
+}
+.page-info { font-size: 13px; color: #333; font-weight: bold; }
+
+.btn {
+  width: 100%; padding: 10px; font-size: 13px; font-weight: bold;
+  text-transform: uppercase; border: none; border-radius: 4px;
+  box-shadow: 0 2px 4px rgba(0,0,0,0.2); color: white;
+}
+.btn-gray { background-color: #6c757d; }

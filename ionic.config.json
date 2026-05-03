@@ -1,0 +1,7 @@
+{
+  "name": "reefer-app",
+  "integrations": {
+    "capacitor": {}
+  },
+  "type": "angular-standalone"
+}

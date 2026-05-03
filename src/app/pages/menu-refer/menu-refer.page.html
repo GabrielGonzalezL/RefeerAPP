@@ -1,0 +1,25 @@
+<ion-content>
+  <div class="app-container">
+    <div class="header-card">
+      <h1>Reefer a Bordo</h1>
+    </div>
+    <div class="menu-list">
+      <button class="menu-button" (click)="navegar('load')">
+        <span class="menu-title">Cargar desde Torpedo</span>
+        <span class="menu-desc">Importar datos desde sistema Torpedo (CSV) BM</span>
+      </button>
+      <button class="menu-button" (click)="navegar('control')">
+        <span class="menu-title">Control a Bordo</span>
+        <span class="menu-desc">Operaciones de Embarque, Descarga, Reestiba, Conexion y fijos</span>
+      </button>
+      <button class="menu-button" (click)="navegar('export')">
+        <span class="menu-title">Exportar BD</span>
+        <span class="menu-desc">Exportar BD para consultar informacion grabada</span>
+      </button>
+      <button class="menu-button" (click)="navegar('salir')">
+        <span class="menu-title">Salir de la Aplicación</span>
+        <span class="menu-desc">Salir de la aplicación actual</span>
+      </button>
+    </div>
+  </div>
+</ion-content>

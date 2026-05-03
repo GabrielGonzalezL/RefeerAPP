@@ -1,0 +1,73 @@
+<ion-content [scrollY]="false">
+  <div class="app-container">
+
+    <div class="top-section">
+      <div class="header-card">
+        <h1>Control a Bordo</h1>
+      </div>
+
+      <div class="search-container">
+        <input 
+          type="text" 
+          class="search-input" 
+          placeholder="Buscar Nave..." 
+          [(ngModel)]="textoBuscar"
+          (keyup)="filtrarNaves()">
+      </div>
+    </div>
+
+    <div class="ship-header-static">
+      <div class="ship-header-cell left-align">Nave</div> <div class="ship-header-cell">Emb</div>
+      <div class="ship-header-cell">Desc</div>
+      <div class="ship-header-cell">Rees</div>
+      <div class="ship-header-cell">Cone</div>
+      <div class="ship-header-cell">Fijo</div>
+    </div>
+
+    <div class="content-scroll">
+      
+      <div *ngIf="listaNavesFiltrada.length === 0" class="no-data">
+        Sin resultados...
+      </div>
+
+      <div class="ship-card" *ngFor="let nave of itemsVisualizados">
+        
+        <div class="ship-info-col" (click)="irABays(nave.codigo, null)">
+          <div class="nave-code">{{ nave.codigo }}</div>
+          <div class="nave-name">{{ nave.nombre }}</div>
+          
+          <div class="total-text">
+            Total Reef: <strong>{{ nave.counts.totalReef }}</strong>
+          </div>
+        </div>
+
+        <div class="ship-count-col">
+          <span class="num-box" (click)="irABays(nave.codigo, 'E')">{{ nave.counts.E }}</span>
+        </div>
+        <div class="ship-count-col">
+          <span class="num-box" (click)="irABays(nave.codigo, 'D')">{{ nave.counts.D }}</span>
+        </div>
+        <div class="ship-count-col">
+          <span class="num-box" (click)="irABays(nave.codigo, 'R')">{{ nave.counts.R }}</span>
+        </div>
+        <div class="ship-count-col">
+          <span class="num-box" (click)="irABays(nave.codigo, 'C')">{{ nave.counts.C }}</span>
+        </div>
+        <div class="ship-count-col">
+          <span class="num-box" (click)="irABays(nave.codigo, 'F')">{{ nave.counts.F }}</span>
+        </div>
+
+      </div>
+    </div>
+
+    <div class="bottom-section">
+      <div class="pagination-bar">
+        <button class="page-btn" (click)="cambiarPagina(-1)" [disabled]="paginaActual === 1">&lt;</button>
+        <span class="page-info">Pág {{ paginaActual }}</span>
+        <button class="page-btn" (click)="cambiarPagina(1)" [disabled]="paginaActual === totalPaginas">&gt;</button>
+      </div>
+      <button class="btn btn-gray" (click)="volverAlMenu()">VOLVER AL MENÚ</button>
+    </div>
+
+  </div>
+</ion-content>
